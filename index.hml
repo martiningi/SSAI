@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SSAI PowerPoint Filename Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .output {
+      margin-top: 25px;
+      padding: 15px;
+      background: #eef;
+      border-radius: 6px;
+      font-size: 18px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>SSAI PowerPoint Filename Generator</h2>
+
+  <label for="room">Room</label>
+  <select id="room">
+    <option>SilfurbergA</option>
+    <option>SilfurbergB</option>
+    <option>RimaA</option>
+    <option>RimaB</option>
+    <option>Stemma</option>
+    <option>Visa</option>
+    <option>Nordurljos</option>
+    <option>Bjortuloft</option>
+  </select>
+
+  <label for="date">Date</label>
+  <select id="date">
+    <option>June10</option>
+    <option>June11</option>
+    <option>June12</option>
+  </select>
+
+  <label for="time">Time</label>
+  <select id="time">
+    <option>0830-1000</option>
+    <option>1030-1200</option>
+    <option>1300-1430</option>
+    <option>1500-1630</option>
+    <option>1645-1800</option>
+  </select>
+
+  <label for="name">Presenter Name</label>
+  <input type="text" id="name" placeholder="Enter presenter name" />
+
+  <button onclick="generateFilename()">Generate Filename</button>
+
+  <div class="output" id="output"></div>
+</div>
+
+<script>
+  function cleanName(name) {
+    return name
+      .trim()
+      .replace(/\s+/g, "_")
+      .replace(/[^a-zA-Z0-9_]/g, "");
+  }
+
+  function generateFilename() {
+    const room = document.getElementById("room").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const name = cleanName(document.getElementById("name").value);
+
+    const filename = `SSAI_${room}_${date}_${time}_${name}`;
+
+    document.getElementById("output").innerText = filename;
+  }
+</script>
+
+</body>
+</html>
